@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Corgi Solitaire</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <section id="startScreen" class="start-screen" aria-labelledby="title">
+      <div class="start-copy">
+        <p class="kicker">Klondike with loyal card backs</p>
+        <h1 id="title">Corgi Solitaire</h1>
+      </div>
+
+      <div class="back-picker" aria-label="Choose a card back">
+        <button class="back-option selected" data-back="sun" type="button" aria-pressed="true">
+          <img src="assets/corgi-sun.svg" alt="Sunny corgi card back">
+          <span>Sunny Corgi</span>
+        </button>
+        <button class="back-option" data-back="moon" type="button" aria-pressed="false">
+          <img src="assets/corgi-moon.svg" alt="Moonlight corgi card back">
+          <span>Moonlight Corgi</span>
+        </button>
+      </div>
+
+      <button id="playButton" class="primary-action" type="button">Play Game</button>
+      <ol id="startScores" class="score-list" aria-label="Top scores"></ol>
+    </section>
+
+    <section id="gameScreen" class="game-screen hidden" aria-label="Corgi Solitaire board">
+      <header class="game-bar">
+        <div>
+          <p class="kicker">Corgi Solitaire</p>
+          <h2>Round in progress</h2>
+        </div>
+        <div class="stats">
+          <span id="timer">00:00</span>
+          <span id="moveCount">0 moves</span>
+        </div>
+        <div class="bar-actions">
+          <button id="newGameButton" type="button">Restart</button>
+          <button id="giveUpButton" type="button">Give Up</button>
+        </div>
+      </header>
+
+      <div id="message" class="message" aria-live="polite">Click the stock pile to deal.</div>
+
+      <section class="board" aria-label="Solitaire layout">
+        <div class="top-row">
+          <div id="stock" class="pile stock" role="button" tabindex="0" aria-label="Stock pile"></div>
+          <div id="waste" class="pile waste" role="button" tabindex="0" aria-label="Waste pile"></div>
+          <div class="spacer" aria-hidden="true"></div>
+          <div id="foundations" class="foundations" aria-label="Foundations"></div>
+        </div>
+        <div id="tableau" class="tableau" aria-label="Tableau"></div>
+      </section>
+    </section>
+
+    <dialog id="resultDialog" class="result-dialog">
+      <form method="dialog" id="resultForm">
+        <h2 id="resultTitle">Round Complete</h2>
+        <p id="resultText"></p>
+        <label id="scoreNameLabel" class="name-field hidden">
+          Name for top scores
+          <input id="scoreName" type="text" maxlength="18" autocomplete="name">
+        </label>
+        <div class="dialog-actions">
+          <button id="saveScoreButton" class="primary-action hidden" value="save" type="submit">Save Score</button>
+          <button value="restart" type="submit">Play Again</button>
+          <button value="menu" type="submit">Start Screen</button>
+        </div>
+      </form>
+    </dialog>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>

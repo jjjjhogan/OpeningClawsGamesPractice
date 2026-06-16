@@ -31,6 +31,7 @@ This is modeled after the autonomous OpenClaw game-development pipeline pattern:
 - `ideas/done/`: integrated ideas.
 - `bugs/open/`: defects or integration failures that must be fixed before new ideas.
 - `bugs/done/`: resolved bugs.
+- `games/`: integrated browser-playable game projects.
 - `docs/`: standing rules and integration requirements.
 - `prompts/`: reusable agent instructions.
 - `registry/projects.json`: source of truth for integrated projects.
@@ -40,3 +41,7 @@ This is modeled after the autonomous OpenClaw game-development pipeline pattern:
 ## Operating Rule
 
 Only one Markdown item moves through the pipeline at a time. If a bug exists, no new idea work starts until the first bug is resolved.
+
+## Integrated Projects
+
+- [Corgi Solitaire](games/solitaire/) - a browser-playable Klondike solitaire game with corgi card backs, timer, restart/give-up flow, and local top-10 scores.

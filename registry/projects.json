@@ -1,4 +1,35 @@
 {
   "version": 1,
-  "projects": []
+  "projects": [
+    {
+      "id": "solitaire",
+      "title": "Corgi Solitaire",
+      "source": "ideas/done/solitaire.md",
+      "status": "integrated",
+      "integrated_at": "2026-06-16",
+      "summary": "Added a browser-playable Klondike solitaire game with selectable corgi card backs, timer, restart and give-up flows, and local top-10 scores.",
+      "paths": [
+        "games/solitaire/",
+        "games/solitaire/index.html",
+        "games/solitaire/styles.css",
+        "games/solitaire/game.js",
+        "games/solitaire/assets/corgi-sun.svg",
+        "games/solitaire/assets/corgi-moon.svg"
+      ],
+      "verification": [
+        {
+          "command": "node --check games\\solitaire\\game.js",
+          "result": "passed"
+        },
+        {
+          "command": "node -e \"JSON.parse(require('fs').readFileSync('registry/projects.json','utf8')); console.log('registry json ok')\"",
+          "result": "passed"
+        },
+        {
+          "command": "msedge --headless --disable-gpu --window-size=1280,900 --screenshot=<temp.png> file:///.../games/solitaire/index.html",
+          "result": "passed"
+        }
+      ]
+    }
+  ]
 }
